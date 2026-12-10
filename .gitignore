@@ -1,0 +1,13 @@
+# Secrets and generated local Elastic installation
+.env
+elastic-start-local/
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime logs & load test outputs
+logs/
+results/

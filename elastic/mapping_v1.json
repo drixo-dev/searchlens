@@ -1,0 +1,85 @@
+{
+    "settings": {
+        "number_of_shards": 1,
+        "number_of_replicas": 0,
+        "refresh_interval": "-1",
+        "analysis": {
+            "filter": {
+                "sales_synonyms": {
+                    "type": "synonym_graph",
+                    "synonyms": [
+                        "objection handling, rebuttal",
+                        "onboarding, ramp up, ramp-up",
+                        "discovery calls, qualification calls",
+                        "quota, target",
+                        "cold outreach, prospecting",
+                        "negotiation, deal terms",
+                        "product demo, walkthrough",
+                        "pipeline review, funnel check",
+                        "deal closing, win strategy",
+                        "account expansion, upsell",
+                        "revenue forecasting, sales projection"
+                    ]
+                }
+            },
+            "analyzer": {
+                "content_index": {
+                    "tokenizer": "standard",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding"
+                    ]
+                },
+                "content_search": {
+                    "tokenizer": "standard",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding",
+                        "sales_synonyms"
+                    ]
+                }
+            }
+        }
+    },
+    "mappings": {
+        "properties": {
+            "tenant_id": {
+                "type": "keyword"
+            },
+            "title": {
+                "type": "text",
+                "analyzer": "content_index",
+                "search_analyzer": "content_search"
+            },
+            "title_sayt": {
+                "type": "search_as_you_type"
+            },
+            "body": {
+                "type": "text",
+                "analyzer": "content_index",
+                "search_analyzer": "content_search"
+            },
+            "content_type": {
+                "type": "keyword"
+            },
+            "topic": {
+                "type": "keyword"
+            },
+            "tags": {
+                "type": "keyword"
+            },
+            "difficulty": {
+                "type": "keyword"
+            },
+            "duration_min": {
+                "type": "integer"
+            },
+            "rating": {
+                "type": "float"
+            },
+            "created_at": {
+                "type": "date"
+            }
+        }
+    }
+}

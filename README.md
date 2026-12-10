@@ -55,7 +55,7 @@ searchlens/
 
 ## Measured Results *(fill after running Phases 2, 4, and 7)*
 
-- **Bulk indexing throughput:** `_pending_`
+- **Bulk indexing throughput:** `content_v1` — **50,000 docs in 3.58s (13,953 docs/sec)**; `content_naive` — **50,000 docs in 2.02s (24,735 docs/sec)** (`chunk_size=2000`, measured end-to-end through `_refresh`).
 - **Relevance evaluation (`naive` vs `tuned`, synthetic 50K corpus):** `_pending_`
 - **Locust load test (steady & spike):** `_pending_`
 - **Limits:** Corpus and ground-truth topic labels are synthetic, designed to isolate analyzer, synonym, typo, and tenant-filter behavior.

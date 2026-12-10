@@ -147,8 +147,16 @@ git commit -m "chore: initialize SearchLens repo structure and setup docs"
 
 ### 5.4 GitHub Remote Check
 - `gh` CLI is installed (`/usr/bin/gh`) but not authenticated (`gh auth status` reports not logged in).
-- To connect a remote repo later after running `gh auth login` (or creating an empty repo on GitHub):
-  ```fish
-  gh repo create searchlens --public --source=. --remote=origin --push
-  # or: git remote add origin git@github.com:drixo-dev/searchlens.git; git push -u origin main
-  ```
+- Connected remote manually via SSH: `origin` → `git@github.com:drixo-dev/searchlens.git` (`main` pushed).
+
+---
+
+## 6. Phase 2 — Corpus, Mappings & Timed Bulk Load
+
+- Created [`elastic/mapping_v1.json`](../elastic/mapping_v1.json) (explicit schema, `content_index` + `content_search` with 11 `synonym_graph` rules, `search_as_you_type` on `title_sayt`, `refresh_interval: "-1"` during load) and [`elastic/mapping_naive.json`](../elastic/mapping_naive.json) (dynamic mapping baseline).
+- Created [`data/gen_corpus.py`](../data/gen_corpus.py) (`50,000` synthetic documents across `12` skewed tenants `t01: 15,000` to `t12: 400`, `12` labeled topics).
+- Created [`data/load.py`](../data/load.py) and ran `.venv/bin/python -m data.load`:
+  - `content_v1`: **50,000 docs in 3.58s (13,953 docs/sec)** (includes `title_sayt` n-gram/shingle generation + `refresh_interval` restore + `_refresh`).
+  - `content_naive`: **50,000 docs in 2.02s (24,735 docs/sec)**.
+  - Pointed alias `content_live` → `content_v1` and verified all 12 tenant buckets (`15,000` down to `400`) in Kibana Dev Tools.
+- Added learning notes in [`notes/`](../notes/02-mappings-analyzers-and-bulk.md).
